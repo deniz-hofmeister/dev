@@ -30,7 +30,7 @@
 - `/packages/dependencies`: System dependencies
 - `/packages/claude-plugin`: The `nix-dev` Claude Code plugin (LSP servers, MCP
   servers, skills under `skills/<name>/SKILL.md`)
-- `/packages/codex-review`: Unsandboxed Codex (GPT-6.1 Sol, high) review and
+- `/packages/codex-review`: Unsandboxed Codex (GPT-6.2 Astra, high) review and
   free-form consultation (`--ask`) script behind the plugin's `codex-review`
   skill (`nix run .#codex-review -- --help`)
 - `/packages/{blender,kicad,steam}`: Standalone sub-flakes with their own

@@ -22,7 +22,7 @@ Free-form consultation (no diff; works outside git repositories too):
                        current directory (the repository root inside git)
 
 Options:
-  --model MODEL        default: gpt-6.1-sol
+  --model MODEL        default: gpt-6.2-astra
   --effort EFFORT      reasoning effort, default: high
   -h, --help
 
@@ -33,7 +33,7 @@ depth. A lone - as QUESTION, FOCUS or MESSAGE reads it from stdin.
 EOF
 }
 
-model=gpt-6.1-sol
+model=gpt-6.2-astra
 effort=high
 target=
 target_arg=

@@ -1,6 +1,6 @@
 ---
 name: codex-review
-description: Consult OpenAI Codex (GPT-6.1 Sol, high effort, unsandboxed with web search) for an independent code review or a free-form second opinion (design, debugging, research, any question), then verify its answer yourself. Use when the user asks for a Codex review, to consult/ask Codex, or for a second opinion from Codex/GPT/Sol; or when they invoke /codex-review.
+description: Consult OpenAI Codex (GPT-6.2 Astra, high effort, unsandboxed with web search) for an independent code review or a free-form second opinion (design, debugging, research, any question), then verify its answer yourself. Use when the user asks for a Codex review, to consult/ask Codex, or for a second opinion from Codex/GPT/Astra; or when they invoke /codex-review.
 argument-hint: "[--uncommitted | --base BRANCH | --commit SHA | --ask] [focus or question...]"
 ---
 
@@ -13,7 +13,7 @@ write repro scripts and read docs. That is deliberate; do not add sandbox or
 read-only flags. The script tells Codex to keep its scratch work out of the
 user's working tree and warns if anything there changed anyway.
 
-Model and effort are pinned to `gpt-6.1-sol` / `high`. Only pass `--model` or
+Model and effort are pinned to `gpt-6.2-astra` / `high`. Only pass `--model` or
 `--effort` when the user asks for something else.
 
 Each run spends the user's OpenAI quota. Run it when the user asks for it (or
