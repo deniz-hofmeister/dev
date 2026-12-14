@@ -97,10 +97,27 @@
           # from the cached main nixpkgs (see inputs comment).
           claude-code = pkgs.callPackage "${nixpkgs-claude}/pkgs/by-name/cl/claude-code/package.nix" { };
 
-          # OpenAI Codex CLI straight from the cached main nixpkgs. A master
-          # definition on unstable's deps (as for claude-code) is never in
-          # cache.nixos.org and recompiles the Rust workspace on every bump.
-          codex-cli = pkgs.codex;
+          # Use the upstream release with Astra 6.3 until the cached nixpkgs
+          # catches up, avoiding a local build of the Codex Rust workspace.
+          codex-cli =
+            let
+              version = "0.177.4";
+              target = "${pkgs.stdenv.hostPlatform.parsed.cpu.name}-unknown-linux-musl";
+              hashes = {
+                x86_64-linux = "sha256-6xTflqZ2BkNP7/YXHH5eS5k1igrdUtXWgs7Rf9cVrTA=";
+                aarch64-linux = "sha256-u6PvrKGOnAd7dCZkBromCnttmFEWMyIFvVQHu1WQb8Q=";
+              };
+            in
+            if lib.versionAtLeast pkgs.codex.version version then
+              pkgs.codex
+            else
+              pkgs.fetchzip {
+                name = "codex-${version}";
+                url = "https://github.com/openai/codex/releases/download/rust-v${version}/codex-package-${target}.tar.zst";
+                hash = hashes.${system};
+                stripRoot = false;
+                nativeBuildInputs = [ pkgs.zstd ];
+              };
 
           # Rust toolchain with cross-compilation targets. `minimal` base
           # profile: `default` would add rust-docs (~700 MiB of offline HTML)
