@@ -24,6 +24,7 @@ Free-form consultation (no diff; works outside git repositories too):
 Options:
   --model MODEL        default: gpt-6.3-astra
   --effort EFFORT      reasoning effort, default: high
+  --tier TIER          service tier, default: fast ("default" for standard speed)
   -h, --help
 
 FOCUS is free text appended to the review brief ("concurrency in the
@@ -35,6 +36,7 @@ EOF
 
 model=gpt-6.3-astra
 effort=high
+tier=fast
 target=
 target_arg=
 resume=
@@ -57,6 +59,10 @@ while [ $# -gt 0 ]; do
       ;;
     --effort)
       effort=${2:?--effort needs an argument}
+      shift
+      ;;
+    --tier)
+      tier=${2:?--tier needs an argument}
       shift
       ;;
     -h | --help)
@@ -124,6 +130,7 @@ common=(
   --dangerously-bypass-approvals-and-sandbox
   --model "$model"
   -c "model_reasoning_effort=\"$effort\""
+  -c "service_tier=\"$tier\""
   -c 'web_search="live"'
   --json
   --output-last-message "$run/review.md"
@@ -275,7 +282,7 @@ EOF
   cmd=(codex exec "${common[@]}" -)
 fi
 
-echo "== codex-review: $label | $model ($effort) =="
+echo "== codex-review: $label | $model ($effort, $tier) =="
 echo "run dir: $run"
 
 status=0

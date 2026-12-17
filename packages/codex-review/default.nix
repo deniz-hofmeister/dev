@@ -5,9 +5,10 @@
 #
 # `codex` is the flake's wrapped Codex (same tools and build environment as
 # Claude), run via `nix run` on first use rather than referenced by store path,
-# so building Claude never builds or downloads Codex. Model, effort and
-# permissions are set per call in the script, so ~/.codex/config.toml only
-# supplies auth and project trust.
+# so building Claude never builds or downloads Codex. Model, effort, service
+# tier and permissions are set per call in the script; ~/.codex/config.toml
+# still supplies auth, project trust and any key not overridden there (such as
+# model_verbosity).
 { pkgs, flake }:
 pkgs.writeShellApplication {
   name = "codex-review";
