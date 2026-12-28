@@ -101,11 +101,11 @@
           # catches up, avoiding a local build of the Codex Rust workspace.
           codex-cli =
             let
-              version = "0.179.0";
+              version = "0.180.0";
               target = "${pkgs.stdenv.hostPlatform.parsed.cpu.name}-unknown-linux-musl";
               hashes = {
-                x86_64-linux = "sha256-JweYeE765KBDRn0MYea85eDDzLsSuzaQJu4RuD6+lWU=";
-                aarch64-linux = "sha256-veiFKsfBhZxvJny9hiFblnDqbuHhTCtVMkJIadqv8bg=";
+                x86_64-linux = "sha256-3LQGktBqudN16GI62hZZz26Mg8Pd3WBn+fBm6movGC4=";
+                aarch64-linux = "sha256-aOW8aZ2erWsbu0GEJmGwkNBu7X2p16iz2z4JYUYysRQ=";
               };
             in
             if lib.versionAtLeast pkgs.codex.version version then
