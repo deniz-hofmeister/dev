@@ -58,13 +58,25 @@
 
           # Needs the nixos-cuda substituter (cache.nixos-cuda.org) in
           # nix.conf; without it this is a multi-hour local build.
-          blender = pkgs.writeShellApplication {
+          launcher = pkgs.writeShellApplication {
             name = "blender";
             text = ''
               # A sourced ROS/other env would otherwise shadow Nix RUNPATHs.
               unset LD_LIBRARY_PATH
               exec ${nixglhost}/bin/nixglhost ${pkgsCuda.blender}/bin/blender "$@"
             '';
+          };
+
+          # Adds the desktop entry and icons, so app launchers list Blender.
+          # The entry runs `blender` from PATH, i.e. the launcher above.
+          blender = pkgs.symlinkJoin {
+            name = "blender";
+            paths = [ launcher ];
+            postBuild = ''
+              mkdir -p $out/share
+              ln -s ${pkgsCuda.blender}/share/{applications,icons} $out/share/
+            '';
+            meta.mainProgram = "blender";
           };
         in
         {
