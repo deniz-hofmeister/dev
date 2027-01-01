@@ -23,6 +23,7 @@ aliases=(
   "blender=nix run path:$repo/packages/blender --"
   "kicad=nix run path:$repo/packages/kicad --"
   "steam=nix run path:$repo/packages/steam --"
+  "spotify=nix run path:$repo/packages/spotify --"
 )
 
 begin="# >>> dev-flake aliases >>>"
